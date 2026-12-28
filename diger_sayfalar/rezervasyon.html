@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rezervasyon ve Ücret Hesaplama | Live Zone</title>
+  <meta name="description" content="Live Zone kayıt hizmetlerini ve paketlerini seçerek stüdyo ücretini hesapla.">
+  <link rel="icon" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Ortak menüde aria-current açık olan sayfayı belirtir. -->
+  <header>
+    <div class="kapsayici ust">
+      <a class="logo" href="../index.html"><img src="../images/logo.png" alt="">LIVE ZONE</a>
+      <nav id="menu">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="studyo.html">Stüdyomuz</a>
+        <a href="hizmetler.html">Hizmetler</a>
+        <a href="sanatcilar.html">Sanatçılar</a>
+        <a href="galeri.html">Galeri</a>
+      </nav>
+      <button id="tema" type="button">Tema değiştir</button>
+      <a class="buton" href="rezervasyon.html" aria-current="page">Rezervasyon</a>
+      <button id="hamburger" type="button" aria-expanded="false" aria-label="Menü">
+        <span class="cizgi"></span>
+        <span class="carpi">×</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kapsayici giris">
+      <h1>Rezervasyon</h1>
+      <p>Hizmetini seç, ücretini hesapla ve rezervasyonunu oluştur.</p>
+    </section>
+    <form id="rezervasyon" class="kapsayici rezervasyon">
+      <div class="alanlar">
+        <div class="tam">
+          <label for="ad">Ad soyad</label>
+          <input id="ad" autocomplete="name" required minlength="2" maxlength="80" placeholder="Adınız ve soyadınız">
+        </div>
+        <div>
+          <label for="telefon">Telefon</label>
+          <input id="telefon" type="tel" required autocomplete="tel" maxlength="22" placeholder="05XX XXX XX XX">
+        </div>
+        <div>
+          <label for="eposta">E-posta</label>
+          <input id="eposta" type="email" required pattern=".+@.+\..+" title="Örnek adres: isim@site.com" autocomplete="email" placeholder="ornek@eposta.com">
+        </div>
+        <!-- Her seçeneğin kodu hizmet bağlantısında ve fiyatHesapla içinde kullanılır. -->
+        <div class="tam">
+          <label for="hizmet">Hizmet veya paket</label>
+          <select id="hizmet" required>
+            <option value="">Hizmet seçin</option>
+            <option value="vokal">Vokal Kayıt</option>
+            <option value="mix">Mix &amp; Mastering</option>
+            <option value="beat">Beat Prodüksiyon</option>
+            <option value="paket1">Paket 1 · Beat + Vokal Kayıt</option>
+            <option value="paket2">Paket 2 · Beat + Vokal Kayıt + Mix &amp; Mastering</option>
+          </select>
+        </div>
+        <div class="tam" id="sureKutusu" hidden>
+          <label for="sure">Kayıt süresi (saat)</label>
+          <input id="sure" type="number" min="1" step="1" value="1" required disabled>
+        </div>
+        <div id="tarihKutusu" class="tam">
+          <label for="tarih">Tarih</label>
+          <input type="date" id="tarih" required>
+        </div>
+        <div id="saatKutusu" hidden>
+          <label for="saat">Başlangıç saati</label>
+          <select id="saat" required disabled>
+            <option value="">Saat seçin</option>
+          </select>
+        </div>
+        <div class="tam">
+          <label for="notlar">Ek açıklama (isteğe bağlı)</label>
+          <textarea id="notlar" rows="3" maxlength="600" placeholder="Projen hakkında eklemek istediklerin…"></textarea>
+        </div>
+      </div>
+      <section class="tutar">
+        <h2>Toplam ücret</h2>
+        <output id="toplam" for="hizmet sure">—</output>
+        <p id="bilgi">Ücreti görmek için hizmet seç.</p>
+        <button class="buton" type="submit">Rezervasyon Oluştur</button>
+        <div id="onay" hidden>
+          <p class="randevu-mesaji">Rezervasyonunuz oluşturuldu.</p>
+          <h3>Rezervasyon özeti</h3>
+          <p>Seçtiğiniz işlem<br><strong id="ozHizmet"></strong></p>
+          <p id="ozTarih"></p>
+          <p>Toplam ücret <strong id="ozToplam"></strong></p>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <!-- Yayından önce örnek adresi ve platform bağlantılarını güncelle. -->
+  <footer>
+    <div class="kapsayici">
+      <div class="alt">
+        <div>
+          <a class="logo" href="../index.html"><img src="../images/logo.png" alt="">LIVE ZONE</a>
+          <p>Profesyonel müzik kayıt stüdyosu</p>
+        </div>
+        <div>
+          <h2>İletişim</h2>
+          <p>Küçükçekmece, İstanbul</p>
+          <a href="mailto:info@livezone.example">info@livezone.example</a>
+        </div>
+        <div>
+          <h2>Sosyal medya</h2>
+          <a href="https://www.instagram.com/">Instagram</a>
+          <a href="https://www.youtube.com/">YouTube</a>
+        </div>
+      </div>
+      <small>© Live Zone</small>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

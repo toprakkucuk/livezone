@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanatçılar ve Çalışmalar | Live Zone</title>
+  <meta name="description" content="Live Zone sanatçılarına, kayıt deneyimlerine ve stüdyoda hazırlanan parçalara göz at.">
+  <link rel="icon" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Ortak menüde aria-current açık olan sayfayı belirtir. -->
+  <header>
+    <div class="kapsayici ust">
+      <a class="logo" href="../index.html"><img src="../images/logo.png" alt="">LIVE ZONE</a>
+      <nav id="menu">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="studyo.html">Stüdyomuz</a>
+        <a href="hizmetler.html">Hizmetler</a>
+        <a href="sanatcilar.html" aria-current="page">Sanatçılar</a>
+        <a href="galeri.html">Galeri</a>
+      </nav>
+      <button id="tema" type="button">Tema değiştir</button>
+      <a class="buton" href="rezervasyon.html">Rezervasyon</a>
+      <button id="hamburger" type="button" aria-expanded="false" aria-label="Menü">
+        <span class="cizgi"></span>
+        <span class="carpi">×</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kapsayici giris">
+      <h1>Sanatçılar</h1>
+    </section>
+    <section class="kapsayici bolum">
+      <div class="baslik">
+        <h2>Bizimle çalışanlar</h2>
+      </div>
+      <!-- Kurgu içerik. Yorumları ana sayfada da değiştir. Puanı ve yıldız sayısını burada güncelle. -->
+      <div class="uc kisiler">
+        <article>
+          <img loading="lazy" src="../images/sanatcilar/rota.jpg" alt="Kırmızı ışıkta bir silüet">
+          <h3>Rota 34B</h3>
+          <p>Vokal Kayıt</p>
+          <span class="yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span>
+          <blockquote>“İlk kaydımdı. Nakaratı kaç kere okudum, saymadım bile. Sonunda ilkini seçtik.”</blockquote>
+        </article>
+        <article>
+          <img loading="lazy" src="../images/sanatcilar/eksen.jpg" alt="Mavi ışık altında mikrofon tutan müzisyen">
+          <h3>Eksen 09</h3>
+          <p>Beat Prodüksiyon</p>
+          <span class="yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span>
+          <blockquote>“Telefonda sekiz saniyelik bir ses kaydım vardı. Şarkının başında duyduğunuz o mırıldanma benim.”</blockquote>
+        </article>
+        <article>
+          <img loading="lazy" src="../images/sanatcilar/kiyi.jpg" alt="Dumanlar arasında sahnede bir müzisyen">
+          <h3>Kıyı 808</h3>
+          <p>Mix &amp; Mastering</p>
+          <span class="yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span>
+          <blockquote>“Eski mikste ikinci kıtanın sonu kayboluyordu. Şimdi arabada da her kelimeyi duyuyorum.”</blockquote>
+        </article>
+      </div>
+    </section>
+    <section class="kapsayici bolum">
+      <div class="baslik">
+        <h2 id="parcalar">Stüdyoda kaydedilen parçalar</h2>
+      </div>
+      <!-- Her parça için kapak, başlık, sanatçı, hizmet ve iki href değerini değiştir. -->
+      <div class="uc sarkilar">
+        <article>
+          <img loading="lazy" src="../images/sanatcilar/gece.jpg" alt="Kırmızı kayıt ışığı">
+          <h3>Son Sefer</h3>
+          <p>Rota 34B · Vokal Kayıt</p>
+          <a href="https://open.spotify.com/">Spotify</a>
+          <a href="https://www.youtube.com/">YouTube</a>
+        </article>
+        <article>
+          <img loading="lazy" src="../images/sanatcilar/dongu.jpg" alt="Dairesel kesikli metal yüzey">
+          <h3>Yörünge</h3>
+          <p>Eksen 09 · Beat Prodüksiyon</p>
+          <a href="https://open.spotify.com/">Spotify</a>
+          <a href="https://www.youtube.com/">YouTube</a>
+        </article>
+        <article>
+          <img loading="lazy" src="../images/sanatcilar/sabah.jpg" alt="Gün ışığı alan bir odada klavye">
+          <h3>İlk Işık</h3>
+          <p>Kıyı 808 · Mix &amp; Mastering</p>
+          <a href="https://open.spotify.com/">Spotify</a>
+          <a href="https://www.youtube.com/">YouTube</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Yayından önce örnek adresi ve platform bağlantılarını güncelle. -->
+  <footer>
+    <div class="kapsayici">
+      <div class="alt">
+        <div>
+          <a class="logo" href="../index.html"><img src="../images/logo.png" alt="">LIVE ZONE</a>
+          <p>Profesyonel müzik kayıt stüdyosu</p>
+        </div>
+        <div>
+          <h2>İletişim</h2>
+          <p>Küçükçekmece, İstanbul</p>
+          <a href="mailto:info@livezone.example">info@livezone.example</a>
+        </div>
+        <div>
+          <h2>Sosyal medya</h2>
+          <a href="https://www.instagram.com/">Instagram</a>
+          <a href="https://www.youtube.com/">YouTube</a>
+        </div>
+      </div>
+      <small>© Live Zone</small>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+/* Tema renkleri */
+:root {
+  color-scheme: dark;
+  --zemin: #09090b;
+  --panel: #1d1718;
+  --yazi: #fff;
+  --soluk: #c6bdba;
+  --kenar: #392f2c;
+  --bordo: #b21f38;
+  --vurgu: #edc176;
+}
+
+body.aydinlik {
+  color-scheme: light;
+  --zemin: #fffcf6;
+  --panel: #fff;
+  --yazi: #13121a;
+  --soluk: #53515e;
+  --kenar: #e6dad1;
+  --vurgu: #9d1730;
+}
+
+/* Genel ayarlar */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+h1, h2, h3, p, blockquote, figure { margin: 0; }
+h1, h2, h3 { font-weight: 800; line-height: 1.15; letter-spacing: -.045em; }
+
+/* 1vw ekran genişliğinin yüzde biridir. Başlık en fazla 82px olur. */
+h1 { font-size: min(82px, 5.8vw); }
+h2 { font-size: min(43px, 3vw); }
+h3 { font-size: 24px; margin: 22px 0 10px; }
+p, small { color: var(--soluk); }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; object-fit: cover; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+button {
+  background: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+a, button { transition: color .2s, background-color .2s, border-color .2s; }
+.kapsayici { width: 86%; max-width: 1260px; margin: 0 auto; }
+
+/* Düğmeler ve bağlantılar */
+.buton, .bag, .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.buton {
+  background: var(--bordo);
+  color: white;
+  border-radius: 8px;
+  padding: 14px 23px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.buton:hover { background: #90182a; }
+.bag { font-size: 15px; font-weight: 700; }
+.bag:hover, footer a:hover, .sarkilar a:hover { color: var(--vurgu); }
+
+.takvim {
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  border-radius: 3px;
+}
+
+.takvim::before {
+  content: "";
+  display: block;
+  height: 3px;
+  border-bottom: 2px solid white;
+}
+
+/* Üst menü ve logo */
+header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--kenar);
+}
+
+.ust, nav { display: flex; align-items: center; }
+.ust { min-height: 84px; gap: 20px; }
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.4px;
+  white-space: nowrap;
+}
+
+/* Logo dosyasının rengini temaya göre değiştir. */
+.logo img {
+  width: 43px;
+  filter: brightness(0) invert(81%) sepia(50%) saturate(482%) hue-rotate(343deg);
+}
+
+.aydinlik .logo img { filter: hue-rotate(93deg) brightness(.72); }
+
+/* Dar dizüstü ekranlarında menü bağlantılarını birbirine yaklaştır. */
+nav { margin: auto; gap: min(36px, 7vw - 56px); }
+nav a, #tema { color: var(--soluk); font-weight: 700; padding: 10px 0; }
+nav a { font-size: 15px; }
+nav a:hover, nav a[aria-current] { color: var(--yazi); }
+nav a[aria-current] { box-shadow: 0 2px var(--bordo); }
+.ust .buton { padding: 11px 20px; }
+
+.ust .buton[aria-current] {
+  box-shadow: 0 0 0 2px var(--zemin), 0 0 0 3px var(--vurgu);
+}
+
+#tema { font-size: 14px; white-space: nowrap; }
+#tema:hover { color: var(--vurgu); }
+#hamburger { display: none; }
+
+/* Ana sayfa giriş fotoğrafı ve slogan */
+.vitrin {
+  overflow: hidden;
+  position: relative;
+  z-index: 0;
+  background: #09090b;
+  color: white;
+}
+
+/* inset: 0 ile fotoğraf alanını dört kenara kadar uzatıyoruz. */
+.acilis-fotografi, .acilis-fotografi::after { position: absolute; inset: 0; }
+.acilis-fotografi { z-index: -1; }
+
+.acilis-fotografi img {
+  width: 77%;
+  height: 100%;
+  margin-left: auto;
+  object-position: 50% 54%;
+  filter: hue-rotate(-12deg) saturate(1.2);
+}
+
+.acilis-fotografi::after {
+  content: "";
+  background: linear-gradient(90deg, #09090b 23%, rgba(9,9,11,.72) 38%, transparent 64%),
+    linear-gradient(0deg, #09090b, transparent 24%);
+}
+
+.sahne {
+  position: relative;
+  /* Yükseklik 600px ile 662px arasında değişir. */
+  min-height: clamp(600px, 46vw, 662px);
+  display: flex;
+  align-items: center;
+  padding: 65px 0 75px;
+}
+
+.konum, .etiket {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.konum, .konum span { display: flex; align-items: center; }
+.konum { color: #f0d9ae; }
+
+.konum span {
+  color: white;
+  line-height: 14px;
+  padding-right: 16px;
+  margin-right: 16px;
+  border-right: 1px solid #66646f;
+}
+
+.konum span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: #ef4444;
+  box-shadow: 0 0 11px #ef444490;
+  border-radius: 50%;
+  margin-right: 9px;
+}
+
+.sahne h1 {
+  color: #fffaf1;
+  margin: 42px 0 18px;
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: min(105px, 8vw);
+  font-weight: 400;
+  line-height: 1.17;
+  text-transform: uppercase;
+  letter-spacing: -.015em;
+}
+
+.sahne em { display: block; font-style: normal; color: #f1c77f; }
+.ozet { color: #d4d3db; max-width: 470px; font-size: 18px; }
+
+.eylem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.cerceve {
+  border: 1px solid #ffffff66;
+  background: #09090b77;
+  padding: 13px 23px;
+}
+
+.cerceve:hover { background: #28201f; border-color: white; }
+
+/* Yılbaşı süsleri ve kar yağışı */
+.isiklar, .kar { position: absolute; pointer-events: none; }
+
+.isiklar {
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 115px;
+}
+
+.kar { inset: 0; }
+
+.isiklar i {
+  position: absolute;
+  width: 5px;
+  height: 8px;
+  border-radius: 60%;
+  background: #fff4c6;
+  box-shadow: 0 0 5px 2px #ffbf5a, 0 0 15px 5px #ffa83780, 0 0 26px 9px #fdb44136;
+}
+
+.isiklar i:nth-child(3n) { opacity: .68; }
+
+.isiklar i:nth-child(5n) {
+  background: #ffdbc8;
+  box-shadow: 0 0 6px 2px #ff562f, 0 0 21px 7px #ff562f70;
+}
+
+/* Kurdeleler ve asılı cam toplar */
+.sus {
+  position: absolute;
+  top: 96px;
+  right: 7%;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 23%, #ffefda 0%, #ff948c 4%, #ca182c 18%, #91091e 48%, #400411 74%, #c23227 87%);
+  box-shadow: inset 0 0 3px 1px #ffcc9d90, 0 8px 24px #0005;
+}
+
+.sus::before, .sus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  background: #e6bf77;
+}
+
+.sus::before { bottom: 100%; width: 1px; height: 180px; }
+
+.sus::after {
+  bottom: 98%;
+  width: 20%;
+  height: 12%;
+  margin-left: -10%;
+  border-radius: 2px;
+}
+
+.altin {
+  right: 18%;
+  top: 66px;
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle at 30% 26%, #fffbe6, #ffd587 16%, #c68837 57%, #663711 82%, #ffecba);
+}
+
+.kucuk {
+  right: 27%;
+  top: 121px;
+  width: 30px;
+  height: 30px;
+}
+
+.kar i {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fffaf0;
+  animation: yagis linear infinite;
+}
+
+@keyframes yagis {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-55px, 780px); }
+}
+
+/* Sayfa başlıkları ve sütunlar */
+main { padding-bottom: 90px; }
+.bolum { padding-top: 84px; }
+.vitrin + .bolum { padding-top: 54px; }
+
+.baslik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.uc, .iki { display: grid; gap: 36px 24px; }
+.uc { grid-template-columns: 1fr 1fr 1fr; }
+.iki { grid-template-columns: 1fr 1fr; }
+.giris { padding-top: 76px; }
+.giris h1 + p { font-size: 18px; margin-top: 20px; max-width: 710px; }
+.giris + .bolum, .galeri, .rezervasyon { padding-top: 56px; }
+
+/* Hizmetler ve stüdyo tanıtımı */
+.uc article { min-width: 0; }
+.uc img, .tanitim img { aspect-ratio: 1.6; border-radius: 12px; }
+.kapak, .galeri figure { overflow: hidden; border-radius: 12px; }
+.kapak img { transition: transform .4s; }
+.kapak:hover img { transform: scale(1.045); }
+
+.hizmetler article {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 24px;
+}
+
+.hizmetler h3 + p { flex: 1; }
+.hizmetler a { margin-top: 20px; align-self: flex-start; }
+.tanitim { align-items: center; column-gap: 7%; }
+.tanitim img { height: 100%; min-height: 320px; }
+.tanitim p, .tanitim a { margin-top: 20px; }
+.etiket { color: var(--vurgu); margin-bottom: 14px; }
+
+/* Hizmet fiyatları ve paketler */
+.fiyat {
+  margin-top: 20px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--yazi);
+}
+
+.fiyat small { font-size: 15px; font-weight: 500; margin-left: 5px; }
+.not { margin-bottom: 22px; }
+.paketler { border-top: 1px solid var(--kenar); }
+
+.paketler article {
+  display: grid;
+  grid-template-columns: 90px 1fr 155px 175px;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--kenar);
+}
+
+.paketler h3, .paketler p { margin: 0; }
+.paketler .fiyat { text-align: right; }
+
+.paketler .buton {
+  background: transparent;
+  color: var(--yazi);
+  border: 1px solid var(--vurgu);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.paketler .buton:hover { background: var(--bordo); color: white; }
+
+/* Ana sayfadaki yorumlar */
+.yorumlar figure { display: flex; flex-direction: column; }
+.yorumlar blockquote { font-size: 19px; flex: 1; }
+
+.yorumlar figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  color: var(--soluk);
+  font-size: 14px;
+}
+
+.yorumlar strong { color: var(--yazi); font-size: 16px; }
+.yorumlar img { width: 54px; height: 54px; border-radius: 50%; }
+
+/* Sanatçılar ve şarkılar */
+.kisiler img { aspect-ratio: 1.18; object-position: center 40%; }
+
+.yildiz {
+  display: block;
+  letter-spacing: 4px;
+  color: var(--vurgu);
+  margin: 12px 0;
+}
+
+.sarkilar img { aspect-ratio: 1; }
+
+.sarkilar a, footer a:not(.logo) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 16px 0 0;
+}
+
+/* Galeri fotoğrafları ve alt yazıları */
+.galeri { row-gap: 24px; }
+.galeri figure { position: relative; color: white; }
+.galeri img { aspect-ratio: 1.28; }
+
+.galeri figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: left;
+  font-weight: 700;
+  padding: 48px 20px 18px;
+  background: linear-gradient(transparent, #000e);
+}
+
+/* Rezervasyon formu */
+.rezervasyon {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 6%;
+  align-items: start;
+}
+
+.alanlar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.alanlar > div { min-width: 0; }
+.tam { grid-column: 1 / -1; }
+
+label {
+  font-weight: 700;
+  display: block;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid #787882;
+  border-radius: 7px;
+}
+
+textarea { resize: vertical; }
+::placeholder { color: var(--soluk); opacity: 1; }
+
+/* Ücret kutusu ve onay mesajı */
+.tutar {
+  background: var(--panel);
+  border: 1px solid var(--kenar);
+  padding: clamp(22px, 5vw - 30px, 42px);
+  border-radius: 14px;
+}
+
+.tutar h2 { font-size: 22px; }
+
+output {
+  display: block;
+  color: var(--vurgu);
+  font-size: 38px;
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.tutar button { width: 100%; margin-top: 26px; }
+
+.randevu-mesaji {
+  margin-top: 16px;
+  color: #8bdaa5;
+  font-weight: 700;
+  text-align: center;
+}
+
+.aydinlik .randevu-mesaji { color: #21663c; }
+
+#onay h3 {
+  border-top: 1px solid var(--kenar);
+  padding-top: 16px;
+  font-size: 19px;
+}
+
+#onay p + p { margin-top: 10px; }
+#onay strong { color: var(--yazi); }
+
+/* Alt bilgi */
+footer { border-top: 1px solid var(--kenar); }
+
+.alt {
+  display: flex;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 54px 0;
+  flex-wrap: wrap;
+}
+
+.alt h2 { font-size: 18px; margin-bottom: 12px; }
+
+footer small {
+  display: block;
+  border-top: 1px solid var(--kenar);
+  padding: 20px 0;
+}
+
+/* 1024 piksel ve altında menü düğmeyle açılır. */
+@media (width <= 1024px) {
+  h1 { font-size: 56px; }
+  h2 { font-size: 30px; }
+  .kapsayici { width: 90%; }
+  .ust { min-height: 74px; gap: 14px; }
+  .logo { font-size: 22px; }
+  .logo img { width: 36px; }
+
+  #hamburger {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 42px;
+  }
+
+  /* Menü açılınca üç çizginin yerine çarpı gelir. */
+  .carpi {
+    display: none;
+    width: 20px;
+    text-align: center;
+    font: 25px/1 Arial, sans-serif;
+  }
+
+  [aria-expanded="true"] .carpi { display: block; }
+  [aria-expanded="true"] .cizgi { display: none; }
+
+  /* Bir çizgi ve iki gölgesi menü simgesini oluşturur. */
+  .cizgi {
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -6px, 0 6px;
+  }
+
+  #tema { margin-left: auto; }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px 5% 30px;
+    gap: 6px;
+    background: var(--zemin);
+    border-bottom: 1px solid var(--kenar);
+  }
+
+  nav.acik { display: flex; }
+  nav a { font-size: 17px; }
+  .acilis-fotografi img { width: 100%; }
+
+  .acilis-fotografi::after {
+    background: linear-gradient(90deg, #09090bf5, #09090b99 46%, transparent),
+      linear-gradient(0deg, #09090b, transparent 45%);
+  }
+
+  .ozet { max-width: 400px; font-size: 17px; }
+  .sahne { padding: 52px 0 110px; }
+  .sahne h1 { font-size: clamp(73px, 9vw, 85px); }
+  .isiklar { width: 55%; height: 95px; }
+  .sus { width: 46px; height: 46px; top: 76px; }
+
+  .altin {
+    width: 32px;
+    height: 32px;
+    top: 43px;
+    right: 22%;
+  }
+
+  .kucuk { display: none; }
+  .uc { column-gap: 16px; }
+  .uc h3 { font-size: 20px; }
+  .uc p, .uc blockquote { font-size: 15px; }
+  .uc .buton { padding: 14px; font-size: 14px; }
+
+  .paketler article {
+    grid-template-columns: 72px 1fr 120px 155px;
+    gap: 14px;
+  }
+
+  .paketler h3, .paketler .fiyat { font-size: 20px; }
+  .galeri figcaption { padding: 36px 12px 12px; font-size: 14px; }
+  .ekipman { grid-template-columns: 1fr 1fr; }
+  .tanitim { gap: 28px; }
+  .rezervasyon { grid-template-columns: 1fr; gap: 30px; }
+  .tutar { padding: 22px; }
+}
+
+/* 768 pikselden dar ekranlarda içerik tek sütuna geçer. */
+@media (width < 768px) {
+  h1 { font-size: 42px; }
+  main { padding-bottom: 60px; }
+  .ust { gap: 10px; min-height: 68px; }
+  .logo { font-size: 19px; gap: 6px; letter-spacing: -1px; }
+  .logo img { width: 30px; }
+  #tema { font-size: 13px; }
+  #hamburger { width: 28px; }
+  .ust .buton { font-size: 13px; padding: 9px 12px; }
+  .sahne { padding: 118px 0 104px; }
+  .acilis-fotografi img { object-position: 54% 50%; }
+
+  .acilis-fotografi::after {
+    background: linear-gradient(90deg, #09090bbd, transparent 90%),
+      linear-gradient(0deg, #09090b 3%, #09090b80 55%, #09090b25);
+  }
+
+  .sahne h1 { margin-top: 30px; font-size: min(73px, 15.7vw); }
+  .konum { font-size: 10px; }
+  .ozet { font-size: 16px; }
+  .eylem { gap: 10px; margin-top: 24px; }
+  .eylem .buton { font-size: 13px; padding: 13px 12px; gap: 6px; }
+  .eylem .cerceve { padding: 12px; }
+  .isiklar { width: 100%; height: 68px; }
+  .sus { top: 58px; }
+  .altin { top: 35px; }
+  .bolum, .giris { padding-top: 50px; }
+
+  .vitrin + .bolum, .giris + .bolum, .galeri, .rezervasyon {
+    padding-top: 36px;
+  }
+
+  .baslik { margin-bottom: 20px; gap: 6px; }
+  .baslik h2 { font-size: 26px; }
+  .baslik a { font-size: 13px; gap: 5px; white-space: nowrap; }
+  .uc h3 { font-size: 23px; }
+  .uc, .iki, .alanlar { grid-template-columns: 1fr; }
+  .tanitim img { min-height: 0; }
+  .paketler article { grid-template-columns: 1fr auto; padding: 20px 0; }
+  .paketler h3 { grid-column: 1 / -1; }
+  .paketler .fiyat { grid-column: 2; grid-row: 1; }
+  .paketler .buton { justify-self: start; }
+  .yorumlar blockquote { font-size: 17px; }
+  .giris h1 + p { font-size: 16px; }
+}
+
+/* Küçük telefonlarda üst menüyü tek satıra sığdır. */
+@media (width <= 480px) {
+  .ust { gap: 7px; }
+  .ust .logo { font-size: min(19px, 5.1vw); }
+  .ust .logo img { width: min(30px, 8vw); }
+  #tema, .ust .buton, .eylem .buton { font-size: clamp(12px, 3.5vw, 13px); }
+  #tema { width: 52px; white-space: normal; line-height: 1.3; }
+  .ust .buton { padding: 9px 8px; }
+  .baslik h2 { font-size: min(26px, 7vw); }
+}

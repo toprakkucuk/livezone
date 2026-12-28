@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hizmetler ve Fiyatlar | Live Zone</title>
+  <meta name="description" content="Vokal kayıt, mix ve mastering, beat prodüksiyon ücretlerini ve tek şarkılık iki Live Zone paketini karşılaştır.">
+  <link rel="icon" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Ortak menüde aria-current açık olan sayfayı belirtir. -->
+  <header>
+    <div class="kapsayici ust">
+      <a class="logo" href="../index.html"><img src="../images/logo.png" alt="">LIVE ZONE</a>
+      <nav id="menu">
+        <a href="../index.html">Ana Sayfa</a>
+        <a href="studyo.html">Stüdyomuz</a>
+        <a href="hizmetler.html" aria-current="page">Hizmetler</a>
+        <a href="sanatcilar.html">Sanatçılar</a>
+        <a href="galeri.html">Galeri</a>
+      </nav>
+      <button id="tema" type="button">Tema değiştir</button>
+      <a class="buton" href="rezervasyon.html">Rezervasyon</a>
+      <button id="hamburger" type="button" aria-expanded="false" aria-label="Menü">
+        <span class="cizgi"></span>
+        <span class="carpi">×</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kapsayici giris">
+      <h1>Hizmetler ve fiyatlar</h1>
+      <p>Beat’in hazırsa saatlik kayıt alabilirsin. Altyapıyı da birlikte hazırlamak istersen kayıt paketlerine göz at.</p>
+    </section>
+    <section class="kapsayici bolum">
+      <div class="baslik">
+        <h2>Stüdyo hizmetleri</h2>
+      </div>
+      <div class="uc hizmetler">
+        <article id="vokal">
+          <div class="kapak"><img loading="lazy" src="../images/galeri/mikrofon.jpg" alt="Pop filtreli stüdyo mikrofonu"></div>
+          <h3>Vokal Kayıt</h3>
+          <p>Kısa bir denemeyle mikrofon seviyesini ayarlıyoruz. Ana vokali, dubleleri ve geri vokalleri ayrı kanallara kaydediyoruz.</p>
+          <p class="fiyat">1.500 TL <small>· Saatlik</small></p>
+          <a class="buton" href="rezervasyon.html?hizmet=vokal" aria-label="Vokal Kayıt için rezervasyon yap">Rezervasyon Yap</a>
+        </article>
+        <article id="mix">
+          <div class="kapak"><img loading="lazy" src="../images/galeri/mikser.jpg" alt="Miks masasındaki kanal kontrolleri"></div>
+          <h3>Mix &amp; Mastering</h3>
+          <p>Vokalin beat içinde net duyulması için kanalların ses seviyelerini ve frekanslarını ayarlıyoruz. Son hâlini hem kulaklıkta hem de stüdyo monitörlerinde dinliyoruz.</p>
+          <p class="fiyat">7.000 TL <small>· Parça başı</small></p>
+          <a class="buton" href="rezervasyon.html?hizmet=mix" aria-label="Mix &amp; Mastering için rezervasyon yap">Rezervasyon Yap</a>
+        </article>
+        <article id="beat">
+          <div class="kapak"><img loading="lazy" src="../images/galeri/beat.jpg" alt="Işıklı pad ve prodüksiyon masası"></div>
+          <h3>Beat Prodüksiyon</h3>
+          <p>Getirdiğin demoyu ya da sevdiğin birkaç parçayı dinleyip tempoyu seçiyoruz. Davulu, bası ve melodiyi sözlerinin akışına göre düzenliyoruz.</p>
+          <p class="fiyat">3.000 TL <small>· Beat başına</small></p>
+          <a class="buton" href="rezervasyon.html?hizmet=beat" aria-label="Beat Prodüksiyon için rezervasyon yap">Rezervasyon Yap</a>
+        </article>
+      </div>
+    </section>
+    <section class="kapsayici bolum">
+      <div class="baslik">
+        <h2>Kayıt paketleri</h2>
+      </div>
+      <p class="not">Her iki paket de bir şarkı için geçerli. Saat sınırı ve ek saat ücreti yok. Şarkı tamamlanana kadar kayıt yapıyoruz.</p>
+      <div class="paketler">
+        <article>
+          <p class="etiket">Paket 1</p>
+          <h3>Beat + Vokal Kayıt</h3>
+          <p class="fiyat">3.500 TL</p>
+          <a class="buton" href="rezervasyon.html?hizmet=paket1" aria-label="Paket 1 için rezervasyon yap">Rezervasyon Yap</a>
+        </article>
+        <article>
+          <p class="etiket">Paket 2</p>
+          <h3>Beat + Vokal Kayıt + Mix &amp; Mastering</h3>
+          <p class="fiyat">10.000 TL</p>
+          <a class="buton" href="rezervasyon.html?hizmet=paket2" aria-label="Paket 2 için rezervasyon yap">Rezervasyon Yap</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Yayından önce örnek adresi ve platform bağlantılarını güncelle. -->
+  <footer>
+    <div class="kapsayici">
+      <div class="alt">
+        <div>
+          <a class="logo" href="../index.html"><img src="../images/logo.png" alt="">LIVE ZONE</a>
+          <p>Profesyonel müzik kayıt stüdyosu</p>
+        </div>
+        <div>
+          <h2>İletişim</h2>
+          <p>Küçükçekmece, İstanbul</p>
+          <a href="mailto:info@livezone.example">info@livezone.example</a>
+        </div>
+        <div>
+          <h2>Sosyal medya</h2>
+          <a href="https://www.instagram.com/">Instagram</a>
+          <a href="https://www.youtube.com/">YouTube</a>
+        </div>
+      </div>
+      <small>© Live Zone</small>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
