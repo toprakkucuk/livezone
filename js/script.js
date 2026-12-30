@@ -1,27 +1,17 @@
-// 1. Tema. Sayfa normalde koyu açılır.
+
 const temaDugmesi = document.querySelector("#tema");
 
-try {
-  if (localStorage.getItem("tema") === "aydinlik") {
-    document.body.classList.add("aydinlik");
-  }
-} catch {
-  // Tarayıcı kayıtlı tercihi okumaya izin vermezse koyu tema kalır.
+if (localStorage.getItem("tema") === "aydinlik") {
+  document.body.classList.add("aydinlik");
 }
 
 temaDugmesi.addEventListener("click", function () {
-  // toggle sınıfı ekler veya kaldırır. Sınıf eklendiyse true döner.
   const aydinlik = document.body.classList.toggle("aydinlik");
   const tema = aydinlik ? "aydinlik" : "karanlik";
-
-  try {
-    localStorage.setItem("tema", tema);
-  } catch {
-    // Tarayıcı kayda izin vermese de tema bu sayfada değişir.
-  }
+  localStorage.setItem("tema", tema);
 });
 
-// 2. Mobil menü
+
 const menu = document.querySelector("#menu");
 const hamburger = document.querySelector("#hamburger");
 
@@ -47,7 +37,6 @@ document.addEventListener("keydown", function (olay) {
   }
 });
 
-// 3. Bu bölüm yalnızca rezervasyon formunun olduğu sayfada çalışır.
 const form = document.querySelector("#rezervasyon");
 if (form) {
   const ad = document.querySelector("#ad");
@@ -63,7 +52,6 @@ if (form) {
   const bilgi = document.querySelector("#bilgi");
   const onay = document.querySelector("#onay");
 
-  // Gizli alanları devre dışı bırakıyoruz ki form bu bilgileri istemesin.
   function hizmetDegisti() {
     const secim = hizmet.value;
     const kayitHizmetleri = ["vokal", "paket1", "paket2"];
@@ -82,7 +70,7 @@ if (form) {
     fiyatHesapla();
   }
 
-  // 4. Ücret hesabı
+  // Ücret hesabı
   function sureGecerli() {
     const saatSayisi = Number(sure.value);
     return saatSayisi >= 1 && Number.isSafeInteger(saatSayisi);
@@ -122,7 +110,7 @@ if (form) {
       return;
     }
 
-    // İki paket için de aynı kayıt koşulları geçerli.
+    
     if (secim === "paket1" || secim === "paket2") {
       bilgi.textContent = hizmet.selectedOptions[0].textContent +
         ". Bir şarkı için geçerli. Şarkı tamamlanana kadar kayıt. Saat sınırı ve ek saat ücreti yok.";
@@ -130,7 +118,7 @@ if (form) {
     toplam.textContent = tl(ucret);
   }
 
-  // 5. Tarih ve saat seçimi
+  //  Tarih ve saat seçimi
   function bugun() {
     const simdi = new Date();
     const ay = String(simdi.getMonth() + 1).padStart(2, "0");
@@ -141,7 +129,7 @@ if (form) {
   function saatGecti(saatDegeri) {
     if (!tarih.value || !saatDegeri) return false;
 
-    // Örneğin 2026-12-31 ve 15:00 birleşince 2026-12-31T15:00 olur.
+   
     const baslangic = new Date(tarih.value + "T" + saatDegeri);
     return baslangic < new Date();
   }
@@ -150,7 +138,7 @@ if (form) {
     tarih.min = bugun();
     saat.setCustomValidity("");
 
-    // İlk seçenek "Saat seçin" olduğu için 1'den başlıyoruz.
+    
     for (let i = 1; i < saat.options.length; i++) {
       const secenek = saat.options[i];
       secenek.disabled = saatGecti(secenek.value);
@@ -166,22 +154,22 @@ if (form) {
     }
   }
 
-  // 6. Formdaki bilgileri kontrol etme
+  
   function adSoyadGecerli(deger) {
-    // Fazla boşlukları teke indir. Ad ve soyad arasında boşluk olmalı.
+    
     const adSoyad = deger.trim().replace(/\s+/g, " ");
     if (!adSoyad.includes(" ")) return false;
 
-    // Jean-Luc O’Neill gibi isimlerde her parçayı ayrı kontrol et.
+    
     const parcalar = adSoyad.split(/[ '’-]/);
     for (const parca of parcalar) {
-      // Her parça bir harfle başlar. Harfler ve aksan işaretleri kabul edilir.
+      
       if (!/^\p{L}[\p{L}\p{M}]*$/u.test(parca)) return false;
     }
     return true;
   }
 
-  // Boşluk, parantez, kısa çizgi ve varsa ülke kodunu kaldır.
+
   function telefonGecerli(deger) {
     let numara = deger.replace(/[ ()-]/g, "");
     if (numara.startsWith("+90")) {
@@ -209,7 +197,7 @@ if (form) {
     return form.reportValidity();
   }
 
-  // Seçilen hizmette yalnızca kullanılan alanları özete ekle.
+  
   function ozetGoster() {
     let zaman = tarih.value.split("-").reverse().join(".");
     if (!saat.disabled) zaman += " · " + saat.value;
@@ -222,13 +210,12 @@ if (form) {
     onay.scrollIntoView({ block: "nearest" });
   }
 
-  // 7. Form açıldığında saat listesini hazırla ve bağlantıdaki hizmeti seç.
   for (let i = 0; i < 24; i++) {
     const tamSaat = String(i).padStart(2, "0") + ":00";
     saat.add(new Option(tamSaat, tamSaat));
   }
 
-  // Örnek bağlantı: rezervasyon.html?hizmet=paket1
+
   const kodlar = ["vokal", "mix", "beat", "paket1", "paket2"];
   const kod = new URLSearchParams(window.location.search).get("hizmet");
   if (kodlar.includes(kod)) {
@@ -236,12 +223,12 @@ if (form) {
   }
   hizmetDegisti();
 
-  // 8. Kullanıcı formu değiştirdiğinde veya gönderdiğinde yapılacaklar
+  
   hizmet.addEventListener("change", hizmetDegisti);
   tarih.addEventListener("input", saatleriGuncelle);
   sure.addEventListener("input", fiyatHesapla);
 
-  // Bilgiler değişince eski onayı ve düzeltilen alanın hatasını temizle.
+  
   form.addEventListener("input", function (olay) {
     onay.hidden = true;
     olay.target.setCustomValidity("");
@@ -255,7 +242,6 @@ if (form) {
   });
 }
 
-// Yılbaşı ışıkları ve kar sadece giriş fotoğrafının üstünde.
 const isiklar = document.querySelector(".isiklar");
 const kar = document.querySelector(".kar");
 if (isiklar) {
